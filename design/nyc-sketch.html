@@ -256,6 +256,40 @@
     text-transform: uppercase;
   }
 
+  /* ── Distance toggle — the organizing idea: pick a distance first ──── */
+
+  .dist-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .dist-btn {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1.5px solid var(--card-line);
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .dist-btn:hover:not(.is-active) { border-color: var(--dawn); color: var(--ink); }
+  .dist-btn.is-active { background: var(--dawn); color: #fff; border-color: var(--dawn); }
+  .dist-btn:focus-visible { outline: 2px solid var(--river); outline-offset: 2px; }
+
+  .single-dist {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .single-dist b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .dist-panel[hidden] { display: none; }
+
   .route-why {
     margin-top: 14px;
     color: var(--ink-soft);
@@ -271,6 +305,24 @@
     font-style: italic;
   }
   .route-not::before { content: "Not "; font-style: normal; color: var(--ink-soft); }
+
+  .passes-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 16px 0 6px;
+  }
+  .passes-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pass-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 4px 9px;
+    background: transparent;
+    border: 1px solid var(--river);
+    color: var(--river);
+  }
 
   /* ── Community confirmation mockup — nothing here persists ─────────── */
 
@@ -485,6 +537,14 @@
     gap: 8px;
   }
 
+  .city-nav {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  .city-nav a { color: var(--river); text-decoration: none; border-bottom: 1px solid var(--river); }
+  .city-nav a:hover { color: var(--dawn); border-color: var(--dawn); }
+
   @media (max-width: 520px) {
     .route-top { grid-template-columns: 1fr; }
     .route-sketch { order: -1; }
@@ -501,6 +561,7 @@
     <h1 class="title">Robinson<br>Runs</h1>
     <p class="thesis">Where would you actually run here — not where would you take a photo.</p>
     <p class="lede">Every city trip starts with the same question: <strong>where's the run?</strong> Sometimes that means skipping the landmark trail entirely. Sometimes it means running the exact same trail — just three hours before the tour groups get there. This is a first sketch of what that could look like, done for one city: <strong>New York.</strong></p>
+    <p class="city-nav">Also sketched: <a href="london-sketch.html">London →</a></p>
   </div>
 
   <div class="section-head" style="margin-top:48px;">
@@ -508,7 +569,7 @@
   </div>
   <div class="intro-block">
     <p>A good running route doesn't care whether a place is famous — it cares about whether you can actually move through it: quiet water, tree cover, a loop that doesn't fight traffic. <strong>That's not an anti-landmark rule.</strong> Sometimes the best running moment in a city is a famous landmark, just at 5:30am instead of 1pm, empty instead of a photo line. No guidebook or attractions list captures that — the hour is the whole trick, and a ranking of what's recognizable will never know what time you got there.</p>
-    <p>So the sketch below isn't generated from a dataset. It's six real routes, each chosen for a specific reason, each with a plain contrast against the version most visitors actually get.</p>
+    <p><strong>Distance comes first, not landmarks.</strong> You want a 5K or a 10K from a given start — the length is the whole point, and whatever you pass along the way is a bonus, not what the route is built around. Most routes below offer more than one distance from the same start; what you pass is called out separately from why the route's worth running at all.</p>
     <p class="not-this">Not: an algorithm assembling a 5k out of nearby POIs</p>
   </div>
 
@@ -541,24 +602,51 @@
         </svg>
       </div>
       <div class="stat-strip">
-        <span class="stat"><b>3.35 mi</b> <span>loop</span></span>
+        <span class="stat"><b>Grand Army Plaza gate</b> <span>start</span></span>
         <span class="stat"><b>car-free</b> <span>interior loop road</span></span>
-        <span class="stat"><b>rolling</b> <span>one real hill, Nethermead side</span></span>
       </div>
       <div class="vibe-tags"><span class="vibe-tag">park</span><span class="vibe-tag">canopy</span><span class="vibe-tag">wide meadow</span></div>
-      <p class="route-why">This is Brooklyn's version of the Central Park loop, minus the crowds — the interior road is closed to cars and it's almost entirely locals doing laps before work. Long Meadow side opens up into real sky; the Nethermead side is all trees and the park's only climb.</p>
-      <p class="route-not">Central Park's tourist-dense southern loop, where you're dodging pedicabs before 9am.</p>
-      <div class="confirm-block">
-        <div class="confirm-row">
-          <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">212</span></button>
-          <p class="curator-note">✓ Curator-tested · confirmed by 212 runners</p>
+
+      <div class="dist-toggle" role="tablist" aria-label="Choose a distance">
+        <button class="dist-btn is-active" type="button">5.5K loop</button>
+        <button class="dist-btn" type="button">3K shortcut</button>
+      </div>
+
+      <div class="dist-panel">
+        <p class="route-why">This is Brooklyn's version of the Central Park loop, minus the crowds — the interior road is closed to cars and it's almost entirely locals doing laps before work. Long Meadow side opens up into real sky; the Nethermead side is all trees and the park's only climb.</p>
+        <p class="route-not">Central Park's tourist-dense southern loop, where you're dodging pedicabs before 9am.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Long Meadow</span><span class="pass-chip">Nethermead woods</span><span class="pass-chip">the Boathouse</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">212</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 212 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">1</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: The Outer Loop, 5.5K"</p>
         </div>
-        <div class="flag-tags">
-          <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
-          <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
-          <button class="flag-tag" type="button">👥 too crowded now <span class="n">1</span></button>
+      </div>
+      <div class="dist-panel" hidden>
+        <p class="route-why">Shorter mornings, same park: cut across via the Nethermead cross-path instead of doing the full perimeter. Still car-free, still real tree cover, just less of it.</p>
+        <p class="route-not">Doing the full 5.5K loop when you only had time for a 3K — this is the honest shortcut, not a compromise.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Boathouse &amp; Lullwater</span><span class="pass-chip">the Nethermead cross-path</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">34</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 34 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: The Outer Loop, 3K shortcut"</p>
         </div>
-        <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: The Outer Loop"</p>
       </div>
     </article>
 
@@ -574,24 +662,30 @@
         </svg>
       </div>
       <div class="stat-strip">
-        <span class="stat"><b>3.6 mi</b> <span>out &amp; back</span></span>
+        <span class="stat"><b>DUMBO, Brooklyn Bridge entrance</b> <span>start</span></span>
         <span class="stat"><b>wood-plank promenade</b></span>
-        <span class="stat"><b>flat</b> <span>gentle rise at the towers</span></span>
       </div>
       <div class="vibe-tags"><span class="vibe-tag">landmark</span><span class="vibe-tag">empty at dawn</span><span class="vibe-tag">skyline</span></div>
-      <p class="route-why">The one famous landmark on this list, and it belongs here — the Brooklyn Bridge at 5:45am is a different building than the Brooklyn Bridge at noon. Empty promenade, the cables throwing shadows, the skyline still waking up. This is proof the goal was never "no landmarks." It's "no crowd."</p>
-      <p class="route-not">The same bridge at noon, reduced to walking pace behind a tour group and forty phones.</p>
-      <div class="confirm-block">
-        <div class="confirm-row">
-          <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">1</span></button>
-          <p class="curator-note solo">✓ Curator-tested only — you'd be the first runner to confirm this one</p>
+
+      <p class="single-dist"><b>5.8K</b> out &amp; back — the one distance this route offers</p>
+
+      <div class="dist-panel">
+        <p class="route-why">The one famous landmark on this list, and it belongs here — the Brooklyn Bridge at 5:45am is a different building than the Brooklyn Bridge at noon. Empty promenade, the cables throwing shadows, the skyline still waking up. This is proof the goal was never "no landmarks." It's "no crowd."</p>
+        <p class="route-not">The same bridge at noon, reduced to walking pace behind a tour group and forty phones.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">the bridge cables &amp; towers</span><span class="pass-chip">City Hall Park</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">1</span></button>
+            <p class="curator-note solo">✓ Curator-tested only — you'd be the first runner to confirm this one</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: First Light on the Bridge"</p>
         </div>
-        <div class="flag-tags">
-          <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
-          <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
-          <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
-        </div>
-        <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: First Light on the Bridge"</p>
       </div>
     </article>
 
@@ -607,24 +701,51 @@
         </svg>
       </div>
       <div class="stat-strip">
-        <span class="stat"><b>2.1 mi</b> <span>loop</span></span>
-        <span class="stat"><b>waterfront</b> <span>East River esplanade</span></span>
-        <span class="stat"><b>flat</b> <span>track option: Astoria Park track</span></span>
+        <span class="stat"><b>Astoria Park, Shore Blvd</b> <span>start</span></span>
+        <span class="stat"><b>waterfront esplanade</b></span>
       </div>
       <div class="vibe-tags"><span class="vibe-tag">waterfront</span><span class="vibe-tag">industrial</span><span class="vibe-tag">quiet</span></div>
-      <p class="route-why">You run in the shadow of the Hell Gate and RFK bridges with the river on one side and almost no one else around — this stretch barely registers on a tourist map. There's a real 400m track in the park if you want to mix in intervals, and a pool that opens at dawn in summer.</p>
-      <p class="route-not">The Brooklyn Bridge promenade, which is a photo line by 7am.</p>
-      <div class="confirm-block">
-        <div class="confirm-row">
-          <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">18</span></button>
-          <p class="curator-note">✓ Curator-tested · confirmed by 18 runners</p>
+
+      <div class="dist-toggle" role="tablist" aria-label="Choose a distance">
+        <button class="dist-btn is-active" type="button">3.4K loop</button>
+        <button class="dist-btn" type="button">7K extended</button>
+      </div>
+
+      <div class="dist-panel">
+        <p class="route-why">You run in the shadow of the Hell Gate and RFK bridges with the river on one side and almost no one else around — this stretch barely registers on a tourist map. There's a real 400m track in the park if you want to mix in intervals, and a pool that opens at dawn in summer.</p>
+        <p class="route-not">The Brooklyn Bridge promenade, which is a photo line by 7am.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">the Hell Gate Bridge underside</span><span class="pass-chip">Astoria Park track &amp; pool</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">18</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 18 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag hot" type="button">🚧 surface changed <span class="n">2</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Under the Bridges, 3.4K"</p>
         </div>
-        <div class="flag-tags">
-          <button class="flag-tag hot" type="button">🚧 surface changed <span class="n">2</span></button>
-          <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
-          <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+      </div>
+      <div class="dist-panel" hidden>
+        <p class="route-why">Keep going north along Shore Blvd past the park's edge to Socrates Sculpture Park — a free, open-air sculpture garden right on the water that most of Manhattan has never heard of — before turning back.</p>
+        <p class="route-not">The High Line's sculpture-adjacent stretch, which is really just a very crowded walkway with art on the side.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Socrates Sculpture Park</span><span class="pass-chip">Rainey Park waterfront</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">6</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 6 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Under the Bridges, 7K extended"</p>
         </div>
-        <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Under the Bridges"</p>
       </div>
     </article>
 
@@ -640,24 +761,51 @@
         </svg>
       </div>
       <div class="stat-strip">
-        <span class="stat"><b>3.4 mi</b> <span>out &amp; back</span></span>
+        <span class="stat"><b>Van Brunt &amp; Van Dyke St</b> <span>start</span></span>
         <span class="stat"><b>cobblestone + waterfront</b></span>
-        <span class="stat"><b>flat</b></span>
       </div>
       <div class="vibe-tags"><span class="vibe-tag">industrial-chic</span><span class="vibe-tag">waterfront</span><span class="vibe-tag">low-traffic</span></div>
-      <p class="route-why">Van Brunt Street down to the piers, past warehouses turned into coffee roasters, ending at a totally unglamorous view of the Statue of Liberty from the container port side — nobody's boat tour comes here. Cobblestones for a stretch, so watch your footing.</p>
-      <p class="route-not">The Staten Island Ferry crowd, all photographing the same statue from the "official" angle.</p>
-      <div class="confirm-block">
-        <div class="confirm-row">
-          <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">9</span></button>
-          <p class="curator-note">✓ Curator-tested · confirmed by 9 runners</p>
+
+      <div class="dist-toggle" role="tablist" aria-label="Choose a distance">
+        <button class="dist-btn is-active" type="button">5.5K full</button>
+        <button class="dist-btn" type="button">3K short</button>
+      </div>
+
+      <div class="dist-panel">
+        <p class="route-why">Van Brunt Street down to the piers, past warehouses turned into coffee roasters, ending at a totally unglamorous view of the Statue of Liberty from the container port side — nobody's boat tour comes here. Cobblestones for a stretch, so watch your footing.</p>
+        <p class="route-not">The Staten Island Ferry crowd, all photographing the same statue from the "official" angle.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Louis Valentino Jr. Park pier</span><span class="pass-chip">the IKEA pier / Erie Basin</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">9</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 9 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag hot" type="button">🌙 felt unsafe after dark <span class="n">3</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: The Pier Road, 5.5K"</p>
         </div>
-        <div class="flag-tags">
-          <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
-          <button class="flag-tag hot" type="button">🌙 felt unsafe after dark <span class="n">3</span></button>
-          <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+      </div>
+      <div class="dist-panel" hidden>
+        <p class="route-why">Same start, shorter trip: turn back at Louis Valentino Jr. Park pier instead of continuing all the way to the container port. Still cobblestone, still quiet, just less of it before dark catches up with you.</p>
+        <p class="route-not">Pushing the full 5.5K when the light's already going — see the after-dark flag below.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Louis Valentino Jr. Park pier</span><span class="pass-chip">the old distillery block</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">5</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 5 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">1</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: The Pier Road, 3K short"</p>
         </div>
-        <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: The Pier Road"</p>
       </div>
     </article>
 
@@ -673,24 +821,51 @@
         </svg>
       </div>
       <div class="stat-strip">
-        <span class="stat"><b>4–8 mi</b> <span>out &amp; back, turn anywhere</span></span>
+        <span class="stat"><b>Riverside Park at 96th St</b> <span>start</span></span>
         <span class="stat"><b>Hudson greenway</b></span>
-        <span class="stat"><b>flat</b></span>
       </div>
       <div class="vibe-tags"><span class="vibe-tag">river</span><span class="vibe-tag">open sky</span><span class="vibe-tag">scalable</span></div>
-      <p class="route-why">Start above 96th and the crowd thins out fast — this is the stretch actual Upper West Side and Harlem residents use, not the touristy bit near midtown. Straight shot along the Hudson, so you can turn back whenever and always know your distance.</p>
-      <p class="route-not">The High Line, which is a slow-moving line of people with cameras, not a place to run at all.</p>
-      <div class="confirm-block">
-        <div class="confirm-row">
-          <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">47</span></button>
-          <p class="curator-note">✓ Curator-tested · confirmed by 47 runners</p>
+
+      <div class="dist-toggle" role="tablist" aria-label="Choose a distance">
+        <button class="dist-btn is-active" type="button">6.5K</button>
+        <button class="dist-btn" type="button">10K</button>
+      </div>
+
+      <div class="dist-panel">
+        <p class="route-why">Start above 96th and the crowd thins out fast — this is the stretch actual Upper West Side residents use, not the touristy bit near midtown. Straight shot along the Hudson, turn around wherever feels right.</p>
+        <p class="route-not">The High Line, which is a slow-moving line of people with cameras, not a place to run at all.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Grant's Tomb overlook</span><span class="pass-chip">the 79th St Boat Basin</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">47</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 47 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Riverside North, 6.5K"</p>
         </div>
-        <div class="flag-tags">
-          <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
-          <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
-          <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+      </div>
+      <div class="dist-panel" hidden>
+        <p class="route-why">Same greenway, pushed north past Riverbank State Park into Harlem's stretch of the river — genuinely different neighborhood texture by the turn-around, still flat, still uncrowded.</p>
+        <p class="route-not">Any Midtown riverside stretch, which means construction detours and cyclist traffic jams by 8am.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Riverbank State Park</span><span class="pass-chip">the West Harlem Piers</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">11</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 11 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Riverside North, 10K"</p>
         </div>
-        <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Riverside North"</p>
       </div>
     </article>
 
@@ -706,24 +881,51 @@
         </svg>
       </div>
       <div class="stat-strip">
-        <span class="stat"><b>3 mi</b> <span>loop</span></span>
+        <span class="stat"><b>Fort Greene Park, DeKalb Ave</b> <span>start</span></span>
         <span class="stat"><b>tree-lined streets</b></span>
-        <span class="stat"><b>one climb</b> <span>the Fort Greene mound</span></span>
       </div>
       <div class="vibe-tags"><span class="vibe-tag">residential</span><span class="vibe-tag">brownstone</span><span class="vibe-tag">local</span></div>
-      <p class="route-why">Pure neighborhood — tree-lined blocks of 19th-century brownstones with almost zero tourist presence, plus a genuine hill at Fort Greene Park (one of the only real elevation changes in Brooklyn). Good for a route that's more about the city's texture than any single sight.</p>
-      <p class="route-not">Nothing, really — that's the point. This is a route with no tourist equivalent.</p>
-      <div class="confirm-block">
-        <div class="confirm-row">
-          <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">6</span></button>
-          <p class="curator-note">✓ Curator-tested · confirmed by 6 runners</p>
+
+      <div class="dist-toggle" role="tablist" aria-label="Choose a distance">
+        <button class="dist-btn is-active" type="button">4.8K full</button>
+        <button class="dist-btn" type="button">3K hill only</button>
+      </div>
+
+      <div class="dist-panel">
+        <p class="route-why">Pure neighborhood — tree-lined blocks of 19th-century brownstones with almost zero tourist presence, plus a genuine hill at Fort Greene Park, one of the only real elevation changes in Brooklyn. Good for a route that's more about the city's texture than any single sight.</p>
+        <p class="route-not">Nothing, really — that's the point. This is a route with no tourist equivalent.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">the Fort Greene mound</span><span class="pass-chip">Clinton Hill's brownstone core</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">6</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 6 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Brownstone Miles, 4.8K"</p>
         </div>
-        <div class="flag-tags">
-          <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
-          <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
-          <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+      </div>
+      <div class="dist-panel" hidden>
+        <p class="route-why">Just the park itself: laps up and around the Fort Greene mound, skipping the neighborhood streets entirely. The only real hill-repeat option in this part of Brooklyn.</p>
+        <p class="route-not">Driving to a track for hill repeats when there's a genuine hill six blocks away.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">the Prison Ship Martyrs' Monument</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">3</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 3 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Brownstone Miles, 3K hill only"</p>
         </div>
-        <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Brownstone Miles"</p>
       </div>
     </article>
 
@@ -731,30 +933,42 @@
 
   <div class="section-head">
     <h2>A route, as data</h2>
-    <span class="tag">first pass</span>
+    <span class="tag">distance-first</span>
   </div>
   <div class="intro-block" style="margin-bottom:20px;">
-    <p>No clue text, no difficulty rungs, no puzzle to solve. A route is a place, a shape, and a reason — plus whatever the confirm/flag counts above end up saying about it.</p>
+    <p>No clue text, no difficulty rungs, no puzzle to solve. A route family is a place and a start point; each distance option is its own why/what-you-pass/confirm record underneath it — not a separate route with its own identity.</p>
   </div>
   <div class="schema-wrap">
     <p class="schema-label">route.json</p>
-    <pre class="schema"><span class="c">// The Outer Loop, Prospect Park</span>
+    <pre class="schema"><span class="c">// The Outer Loop, Prospect Park — two distance options from one start</span>
 {
   <span class="k">"city"</span>: <span class="s">"New York City"</span>,
   <span class="k">"area"</span>: <span class="s">"Prospect Park, Brooklyn"</span>,
   <span class="k">"name"</span>: <span class="s">"The Outer Loop"</span>,
-  <span class="k">"distance_km"</span>: 5.4,
-  <span class="k">"shape"</span>: <span class="s">"loop"</span>,
-  <span class="k">"surface"</span>: <span class="s">"paved, car-free"</span>,
-  <span class="k">"elevation"</span>: <span class="s">"rolling"</span>,
   <span class="k">"start"</span>: { <span class="k">"name"</span>: <span class="s">"Grand Army Plaza gate"</span>, <span class="k">"lat"</span>: 40.6602, <span class="k">"lng"</span>: -73.9700 },
+  <span class="k">"surface"</span>: <span class="s">"paved, car-free"</span>,
   <span class="k">"vibe"</span>: [<span class="s">"park"</span>, <span class="s">"canopy"</span>, <span class="s">"wide meadow"</span>],
-  <span class="k">"why"</span>: <span class="s">"Brooklyn's version of the Central Park loop, without the tourists."</span>,
-  <span class="k">"not"</span>: <span class="s">"Central Park's tourist-dense southern loop."</span>,
-  <span class="k">"best_time"</span>: <span class="s">"before 8am — fills up with locals fast after"</span>,
-  <span class="k">"curator_tested"</span>: <span class="s">true</span>,
-  <span class="k">"confirmed_by"</span>: 212,
-  <span class="k">"flags"</span>: { <span class="k">"surface_changed"</span>: 0, <span class="k">"felt_unsafe_after_dark"</span>: 0, <span class="k">"too_crowded_now"</span>: 1 }
+  <span class="k">"distances"</span>: [
+    {
+      <span class="k">"target_km"</span>: 5.5,
+      <span class="k">"shape"</span>: <span class="s">"loop"</span>,
+      <span class="k">"why"</span>: <span class="s">"Brooklyn's version of the Central Park loop, without the tourists."</span>,
+      <span class="k">"not"</span>: <span class="s">"Central Park's tourist-dense southern loop."</span>,
+      <span class="k">"passes"</span>: [<span class="s">"Long Meadow"</span>, <span class="s">"Nethermead woods"</span>, <span class="s">"the Boathouse"</span>],
+      <span class="k">"curator_tested"</span>: <span class="s">true</span>,
+      <span class="k">"confirmed_by"</span>: 212,
+      <span class="k">"flags"</span>: { <span class="k">"surface_changed"</span>: 0, <span class="k">"felt_unsafe_after_dark"</span>: 0, <span class="k">"too_crowded_now"</span>: 1 }
+    },
+    {
+      <span class="k">"target_km"</span>: 3,
+      <span class="k">"shape"</span>: <span class="s">"loop, cross-path shortcut"</span>,
+      <span class="k">"why"</span>: <span class="s">"Same park, shorter mornings — cut across via the Nethermead."</span>,
+      <span class="k">"passes"</span>: [<span class="s">"Boathouse &amp; Lullwater"</span>],
+      <span class="k">"curator_tested"</span>: <span class="s">true</span>,
+      <span class="k">"confirmed_by"</span>: 34,
+      <span class="k">"flags"</span>: { <span class="k">"surface_changed"</span>: 0, <span class="k">"felt_unsafe_after_dark"</span>: 0, <span class="k">"too_crowded_now"</span>: 0 }
+    }
+  ]
 }</pre>
   </div>
 
@@ -771,7 +985,7 @@
 
   <footer>
     <span>Robinson Runs — concept sketch</span>
-    <span>six routes · one city · timing over guidebooks</span>
+    <span>six route families · one city · distance first</span>
   </footer>
 
 </div>
@@ -792,6 +1006,22 @@
       });
     }, { threshold: 0.2 });
     els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Distance toggle — switch which panel is visible within a route card.
+  (function () {
+    document.querySelectorAll('.dist-toggle').forEach(function (toggle) {
+      var article = toggle.closest('.route');
+      var panels = article.querySelectorAll('.dist-panel');
+      var btns = toggle.querySelectorAll('.dist-btn');
+      btns.forEach(function (btn, i) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          panels.forEach(function (p, j) { p.hidden = (j !== i); });
+        });
+      });
+    });
   })();
 
   // Mockup only — nothing here is saved or shared. Tapping just previews

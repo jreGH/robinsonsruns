@@ -2,16 +2,31 @@
   "city": "New York City",
   "area": "Astoria, Queens",
   "name": "Under the Bridges",
-  "distance_km": 3.4,
-  "shape": "loop",
-  "surface": "waterfront esplanade",
-  "elevation": "flat",
   "start": { "name": "Astoria Park, Shore Blvd entrance", "lat": 40.7796, "lng": -73.9219 },
+  "surface": "waterfront esplanade",
   "vibe": ["waterfront", "industrial", "quiet"],
-  "why": "You run in the shadow of the Hell Gate and RFK bridges with the river on one side and almost no one else around — this stretch barely registers on a tourist map. There's a real 400m track in the park if you want to mix in intervals, and a pool that opens at dawn in summer.",
-  "not": "The Brooklyn Bridge promenade, which is a photo line by 7am.",
-  "best_time": "early morning — the track and pool crowd pick up midday",
-  "curator_tested": true,
-  "confirmed_by": 18,
-  "flags": { "surface_changed": 2, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+  "distances": [
+    {
+      "target_km": 3.4,
+      "shape": "loop",
+      "why": "You run in the shadow of the Hell Gate and RFK bridges with the river on one side and almost no one else around — this stretch barely registers on a tourist map. There's a real 400m track in the park if you want to mix in intervals, and a pool that opens at dawn in summer.",
+      "not": "The Brooklyn Bridge promenade, which is a photo line by 7am.",
+      "best_time": "early morning — the track and pool crowd pick up midday",
+      "passes": ["the Hell Gate Bridge underside", "Astoria Park track & pool"],
+      "curator_tested": true,
+      "confirmed_by": 18,
+      "flags": { "surface_changed": 2, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    },
+    {
+      "target_km": 7,
+      "shape": "loop + out-and-back",
+      "why": "Keep going north along Shore Blvd past the park's edge to Socrates Sculpture Park — a free, open-air sculpture garden right on the water that most of Manhattan has never heard of — before turning back.",
+      "not": "The High Line's sculpture-adjacent stretch, which is really just a very crowded walkway with art on the side.",
+      "best_time": "early morning",
+      "passes": ["Socrates Sculpture Park", "Rainey Park waterfront"],
+      "curator_tested": true,
+      "confirmed_by": 6,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    }
+  ]
 }

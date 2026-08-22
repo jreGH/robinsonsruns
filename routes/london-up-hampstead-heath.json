@@ -1,0 +1,32 @@
+{
+  "city": "London",
+  "area": "Hampstead, North London",
+  "name": "Up Hampstead Heath",
+  "start": { "name": "South End Green", "lat": 51.5548, "lng": -0.1632 },
+  "surface": "grass + gravel, real hills",
+  "vibe": ["hilly", "wild", "local"],
+  "distances": [
+    {
+      "target_km": 5,
+      "shape": "loop",
+      "why": "The Heath is the one genuinely hilly patch of London, and Parliament Hill's summit view over the skyline is a locals-only secret most visitors never learn exists. Wide grass and gravel paths, real elevation, and it's used by Hampstead residents at dawn, not tourists.",
+      "not": "Primrose Hill, which has a similar skyline view but a lot more people with the same idea and a coffee cart queue.",
+      "best_time": "early morning",
+      "passes": ["Parliament Hill summit", "Kenwood House grounds", "the Mixed Bathing Pond"],
+      "curator_tested": true,
+      "confirmed_by": 9,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    },
+    {
+      "target_km": 8,
+      "shape": "loop, extended into the wooded half",
+      "why": "Push further north into the wilder, wooded half of the Heath past the ponds — a genuinely different character from the open grass of Parliament Hill, closer to real countryside than anything else inside the M25.",
+      "not": "A guided 'Hampstead Village' walking tour, which sticks entirely to the high street and never actually enters the Heath's wild half.",
+      "best_time": "early morning",
+      "passes": ["Highgate Ponds", "the Pergola & Hill Garden", "Kenwood's walled garden"],
+      "curator_tested": true,
+      "confirmed_by": 3,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    }
+  ]
+}

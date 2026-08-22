@@ -1,0 +1,21 @@
+{
+  "city": "London",
+  "area": "Hyde Park & Kensington Gardens, Central/West London",
+  "name": "Round the Serpentine",
+  "start": { "name": "Lancaster Gate", "lat": 51.5109, "lng": -0.1755 },
+  "surface": "gravel park paths",
+  "vibe": ["landmark", "empty at dawn", "royal park"],
+  "distances": [
+    {
+      "target_km": 5,
+      "shape": "loop",
+      "why": "Hyde Park and Kensington Gardens are as touristy as London gets by midday — but at 6am the Serpentine is glass-still, Kensington Palace has no queue outside it, and Speaker's Corner is just an empty patch of grass. Proof again: not an anti-landmark rule, an anti-crowd one.",
+      "not": "The same loop at 2pm on a Saturday, weaving through picnic blankets, pedalo traffic, and a queue for the Diana Memorial Fountain.",
+      "best_time": "before 7am — tour groups arrive by mid-morning",
+      "passes": ["Kensington Palace", "the Albert Memorial", "Speaker's Corner", "the Italian Gardens"],
+      "curator_tested": true,
+      "confirmed_by": 2,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 4 }
+    }
+  ]
+}

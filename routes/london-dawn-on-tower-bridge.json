@@ -1,0 +1,21 @@
+{
+  "city": "London",
+  "area": "Bermondsey/Rotherhithe, South East London",
+  "name": "Dawn on Tower Bridge",
+  "start": { "name": "Shad Thames", "lat": 51.5035, "lng": -0.0765 },
+  "surface": "riverside path, some cobble",
+  "vibe": ["landmark", "empty at dawn", "river"],
+  "distances": [
+    {
+      "target_km": 5,
+      "shape": "out_and_back",
+      "why": "Tower Bridge at 5:45am, from the Bermondsey side, is essentially a private bridge — no queue for the glass floor, no tour groups, just the bascules and the river. The riverside path past it is real working South East London, not the South Bank's tourist strip.",
+      "not": "The South Bank promenade opposite, already backed up with camera-phone tourists by 8am.",
+      "best_time": "5:30–6:30am",
+      "passes": ["Tower Bridge, empty", "City Hall", "the Mayflower, one of the Thames's oldest pubs", "St Saviour's Dock"],
+      "curator_tested": true,
+      "confirmed_by": 1,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    }
+  ]
+}

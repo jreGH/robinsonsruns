@@ -1,0 +1,32 @@
+{
+  "city": "London",
+  "area": "Hackney/Bow, East London",
+  "name": "Victoria Park & the Cut",
+  "start": { "name": "Royal Gate, Grove Road", "lat": 51.5362, "lng": -0.0392 },
+  "surface": "paved park path + canal towpath",
+  "vibe": ["park", "canal", "local"],
+  "distances": [
+    {
+      "target_km": 5,
+      "shape": "loop",
+      "why": "Victoria Park is East London's real green lung — locals call it 'Vicky Park,' and at dawn it's just dog walkers and the parkrun crowd, not a single tourist. The perimeter path is flat, wide, and closed enough off-road to actually get a rhythm going.",
+      "not": "Regent's Park's tourist-heavy Inner Circle, all coach parties and the zoo queue by 10am.",
+      "best_time": "early morning, before parkrun on Saturdays",
+      "passes": ["the Old Palace gatehouse folly", "the Pavilion Café", "the Bow Road canal arm"],
+      "curator_tested": true,
+      "confirmed_by": 14,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    },
+    {
+      "target_km": 10,
+      "shape": "loop + out-and-back on towpath",
+      "why": "Push out the Bow side onto the Hertford Union Canal towpath — locals call this stretch 'the Cut' — and follow it to its junction with Regent's Canal, past moored narrowboats, before turning back through a still-quiet Broadway Market.",
+      "not": "Regent's Canal through Camden Lock, which is elbow-to-elbow with market shoppers by mid-morning.",
+      "best_time": "before Broadway Market opens, around 9am on weekends",
+      "passes": ["Hertford Union Locks", "the Regent's Canal junction", "Broadway Market, shuttered and quiet"],
+      "curator_tested": true,
+      "confirmed_by": 4,
+      "flags": { "surface_changed": 1, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    }
+  ]
+}

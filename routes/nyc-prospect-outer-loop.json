@@ -2,16 +2,31 @@
   "city": "New York City",
   "area": "Prospect Park, Brooklyn",
   "name": "The Outer Loop",
-  "distance_km": 5.4,
-  "shape": "loop",
-  "surface": "paved, car-free",
-  "elevation": "rolling",
   "start": { "name": "Grand Army Plaza gate", "lat": 40.6602, "lng": -73.9700 },
+  "surface": "paved, car-free",
   "vibe": ["park", "canopy", "wide meadow"],
-  "why": "Brooklyn's version of the Central Park loop, without the tourists — the interior road is closed to cars and it's almost entirely locals doing laps before work. Long Meadow side opens up into real sky; the Nethermead side is all trees and the park's only climb.",
-  "not": "Central Park's tourist-dense southern loop, where you're dodging pedicabs before 9am.",
-  "best_time": "before 8am — fills up with locals fast after",
-  "curator_tested": true,
-  "confirmed_by": 212,
-  "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 1 }
+  "distances": [
+    {
+      "target_km": 5.5,
+      "shape": "loop",
+      "why": "Brooklyn's version of the Central Park loop, minus the crowds — the interior road is closed to cars and it's almost entirely locals doing laps before work. Long Meadow side opens up into real sky; the Nethermead side is all trees and the park's only climb.",
+      "not": "Central Park's tourist-dense southern loop, where you're dodging pedicabs before 9am.",
+      "best_time": "before 8am — fills up with locals fast after",
+      "passes": ["Long Meadow", "Nethermead woods", "the Boathouse"],
+      "curator_tested": true,
+      "confirmed_by": 212,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 1 }
+    },
+    {
+      "target_km": 3,
+      "shape": "loop, cross-path shortcut",
+      "why": "Shorter mornings, same park: cut across via the Nethermead cross-path instead of doing the full perimeter. Still car-free, still real tree cover, just less of it.",
+      "not": "Doing the full 5.5K loop when you only had time for a 3K — this is the honest shortcut, not a compromise.",
+      "best_time": "any time — short enough to squeeze in",
+      "passes": ["Boathouse & Lullwater", "the Nethermead cross-path"],
+      "curator_tested": true,
+      "confirmed_by": 34,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    }
+  ]
 }

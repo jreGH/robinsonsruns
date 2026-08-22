@@ -2,16 +2,31 @@
   "city": "New York City",
   "area": "Fort Greene / Clinton Hill, Brooklyn",
   "name": "Brownstone Miles",
-  "distance_km": 4.8,
-  "shape": "loop",
-  "surface": "tree-lined streets",
-  "elevation": "one climb — the Fort Greene mound",
   "start": { "name": "Fort Greene Park, DeKalb Ave entrance", "lat": 40.6896, "lng": -73.9743 },
+  "surface": "tree-lined streets",
   "vibe": ["residential", "brownstone", "local"],
-  "why": "Pure neighborhood — tree-lined blocks of 19th-century brownstones with almost zero tourist presence, plus a genuine hill at Fort Greene Park, one of the only real elevation changes in Brooklyn. Good for a route that's more about the city's texture than any single sight.",
-  "not": "Nothing, really — that's the point. This is a route with no tourist equivalent.",
-  "best_time": "any time",
-  "curator_tested": true,
-  "confirmed_by": 6,
-  "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+  "distances": [
+    {
+      "target_km": 4.8,
+      "shape": "loop",
+      "why": "Pure neighborhood — tree-lined blocks of 19th-century brownstones with almost zero tourist presence, plus a genuine hill at Fort Greene Park, one of the only real elevation changes in Brooklyn. Good for a route that's more about the city's texture than any single sight.",
+      "not": "Nothing, really — that's the point. This is a route with no tourist equivalent.",
+      "best_time": "any time",
+      "passes": ["the Fort Greene mound", "Clinton Hill's brownstone core"],
+      "curator_tested": true,
+      "confirmed_by": 6,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    },
+    {
+      "target_km": 3,
+      "shape": "loop, hill only",
+      "why": "Just the park itself: laps up and around the Fort Greene mound, skipping the neighborhood streets entirely. The only real hill-repeat option in this part of Brooklyn.",
+      "not": "Driving to a track for hill repeats when there's a genuine hill six blocks away.",
+      "best_time": "any time",
+      "passes": ["the Prison Ship Martyrs' Monument"],
+      "curator_tested": true,
+      "confirmed_by": 3,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    }
+  ]
 }

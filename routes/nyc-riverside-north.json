@@ -2,16 +2,31 @@
   "city": "New York City",
   "area": "Upper West Side to Harlem, Manhattan",
   "name": "Riverside North",
-  "distance_km_range": [6.4, 12.9],
-  "shape": "out_and_back, turn anywhere",
-  "surface": "Hudson greenway",
-  "elevation": "flat",
   "start": { "name": "Riverside Park at 96th St", "lat": 40.7930, "lng": -73.9788 },
+  "surface": "Hudson greenway",
   "vibe": ["river", "open sky", "scalable"],
-  "why": "Start above 96th and the crowd thins out fast — this is the stretch actual Upper West Side and Harlem residents use, not the touristy bit near midtown. Straight shot along the Hudson, so you can turn back whenever and always know your distance.",
-  "not": "The High Line, which is a slow-moving line of people with cameras, not a place to run at all.",
-  "best_time": "any time — genuinely low-crowd year-round",
-  "curator_tested": true,
-  "confirmed_by": 47,
-  "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+  "distances": [
+    {
+      "target_km": 6.5,
+      "shape": "out_and_back",
+      "why": "Start above 96th and the crowd thins out fast — this is the stretch actual Upper West Side residents use, not the touristy bit near midtown. Straight shot along the Hudson, turn around wherever feels right.",
+      "not": "The High Line, which is a slow-moving line of people with cameras, not a place to run at all.",
+      "best_time": "any time — genuinely low-crowd year-round",
+      "passes": ["Grant's Tomb overlook", "the 79th St Boat Basin"],
+      "curator_tested": true,
+      "confirmed_by": 47,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    },
+    {
+      "target_km": 10,
+      "shape": "out_and_back, extended",
+      "why": "Same greenway, pushed north past Riverbank State Park into Harlem's stretch of the river — genuinely different neighborhood texture by the turn-around, still flat, still uncrowded.",
+      "not": "Any Midtown riverside stretch, which means construction detours and cyclist traffic jams by 8am.",
+      "best_time": "any time",
+      "passes": ["Riverbank State Park", "the West Harlem Piers"],
+      "curator_tested": true,
+      "confirmed_by": 11,
+      "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+    }
+  ]
 }

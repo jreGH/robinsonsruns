@@ -1,0 +1,852 @@
+<meta charset="utf-8">
+<title>Robinson Runs — London</title>
+<style>
+  :root {
+    --ink:      #1B2226;
+    --ink-soft: #4B5559;
+    --paper:    #EEF2F0;
+    --card:     #FBFDFC;
+    --card-line:#D7DEDA;
+    --dawn:     #D9714A;
+    --dawn-ink: #7A3B22;
+    --river:    #3E5C6B;
+    --river-bg: #E4EBED;
+    --hivis:    #A9C93A;
+    --hivis-ink:#4A5A15;
+    --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:      #ECEFEE;
+      --ink-soft: #A9B4B6;
+      --paper:    #12171A;
+      --card:     #1A2226;
+      --card-line:#2C373B;
+      --dawn:     #E48B62;
+      --dawn-ink: #F3C8AF;
+      --river:    #82A6B4;
+      --river-bg: #22323A;
+      --hivis:    #C3DE5C;
+      --hivis-ink:#EAF3C4;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink:      #ECEFEE;
+    --ink-soft: #A9B4B6;
+    --paper:    #12171A;
+    --card:     #1A2226;
+    --card-line:#2C373B;
+    --dawn:     #E48B62;
+    --dawn-ink: #F3C8AF;
+    --river:    #82A6B4;
+    --river-bg: #22323A;
+    --hivis:    #C3DE5C;
+    --hivis-ink:#EAF3C4;
+  }
+
+  * { box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ── Masthead ─────────────────────────────────────────── */
+
+  .masthead {
+    padding: 72px 0 40px;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dawn);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--dawn);
+    display: inline-block;
+  }
+
+  h1.title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(56px, 12vw, 96px);
+    line-height: 0.86;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: 14px 0 0;
+    text-wrap: balance;
+  }
+
+  .thesis {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(20px, 3vw, 25px);
+    line-height: 1.35;
+    color: var(--ink-soft);
+    max-width: 30ch;
+    margin: 18px 0 0;
+    text-wrap: balance;
+  }
+
+  .lede {
+    margin-top: 28px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* ── Section headers ──────────────────────────────────── */
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 64px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--card-line);
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 26px;
+    letter-spacing: 0.01em;
+    margin: 0;
+  }
+  .section-head .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .intro-block {
+    display: grid;
+    gap: 18px;
+  }
+  .intro-block p { margin: 0; color: var(--ink-soft); max-width: 64ch; }
+  .intro-block p strong { color: var(--ink); font-weight: 600; }
+
+  /* ── Route cards ──────────────────────────────────────── */
+
+  .routes {
+    display: grid;
+    gap: 22px;
+  }
+
+  .route {
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    padding: 26px 26px 24px;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 0.55s ease forwards;
+    animation-play-state: paused;
+  }
+  .route.in-view { animation-play-state: running; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .route-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .route-area {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--river);
+  }
+
+  .route-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 30px;
+    line-height: 0.95;
+    margin: 4px 0 0;
+    text-wrap: balance;
+  }
+
+  .route-sketch { flex-shrink: 0; }
+  .route-sketch path {
+    fill: none;
+    stroke: var(--dawn);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+  }
+  .route.in-view .route-sketch path { animation: draw 1.1s 0.25s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .route-sketch .dot { fill: var(--dawn); stroke: none; }
+
+  .stat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--card-line);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .stat-strip .stat b {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .stat-strip .stat span { color: var(--ink-soft); }
+
+  .vibe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .vibe-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    padding: 3px 8px;
+    background: var(--hivis);
+    color: var(--hivis-ink);
+    text-transform: uppercase;
+  }
+
+  /* ── Distance toggle — the organizing idea: pick a distance first ──── */
+
+  .dist-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .dist-btn {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1.5px solid var(--card-line);
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .dist-btn:hover:not(.is-active) { border-color: var(--dawn); color: var(--ink); }
+  .dist-btn.is-active { background: var(--dawn); color: #fff; border-color: var(--dawn); }
+  .dist-btn:focus-visible { outline: 2px solid var(--river); outline-offset: 2px; }
+
+  .single-dist {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .single-dist b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .dist-panel[hidden] { display: none; }
+
+  .route-why {
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    max-width: 58ch;
+  }
+  .route-why strong { color: var(--ink); font-weight: 600; }
+
+  .route-not {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--dawn-ink);
+    font-style: italic;
+  }
+  .route-not::before { content: "Not "; font-style: normal; color: var(--ink-soft); }
+
+  .passes-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 16px 0 6px;
+  }
+  .passes-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pass-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 4px 9px;
+    background: transparent;
+    border: 1px solid var(--river);
+    color: var(--river);
+  }
+
+  /* ── Community confirmation mockup — nothing here persists ─────────── */
+
+  .confirm-block {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--card-line);
+  }
+
+  .confirm-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .confirm-btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--hivis);
+    color: var(--hivis-ink);
+    border: 1px solid var(--hivis-ink);
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .confirm-btn:hover { transform: translateY(-1px); }
+  .confirm-btn:active { transform: translateY(0); }
+  .confirm-btn:focus-visible { outline: 2px solid var(--river); outline-offset: 2px; }
+  .confirm-btn .n { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .confirm-btn.confirmed {
+    background: transparent;
+    color: var(--ink-soft);
+    border-color: var(--card-line);
+    cursor: default;
+  }
+
+  .curator-note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .curator-note.solo { color: var(--dawn-ink); }
+
+  .flag-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .flag-tag {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--card-line);
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+  .flag-tag .n { font-variant-numeric: tabular-nums; }
+  .flag-tag.hot {
+    color: var(--dawn-ink);
+    border-color: var(--dawn);
+  }
+  .flag-tag.active {
+    background: var(--river-bg);
+    color: var(--river);
+    border-color: var(--river);
+  }
+
+  /* ── Strava connect mockup — real brand orange, used only here ──────── */
+
+  .strava-connect {
+    margin: 28px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-left: 4px solid #FC4C02;
+    padding: 16px 22px;
+  }
+  .strava-connect-info { flex: 1; min-width: 220px; }
+  .strava-mark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: #FC4C02;
+  }
+  .strava-connect-info p {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  .strava-toggle {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FC4C02;
+    color: #fff;
+    border: 1px solid #FC4C02;
+    padding: 9px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .strava-toggle .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .strava-toggle[aria-pressed="true"] {
+    background: transparent;
+    color: #FC4C02;
+  }
+  .strava-toggle[aria-pressed="true"] .dot { background: #FC4C02; }
+  .strava-toggle.connecting { opacity: 0.65; cursor: default; }
+
+  .strava-log-line {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #FC4C02;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .strava-log-line[hidden] { display: none; }
+
+  /* ── Next steps ───────────────────────────────────────── */
+
+  .next-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .next-list li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+  }
+  .next-list li::before {
+    content: "→";
+    color: var(--dawn);
+    font-family: var(--font-mono);
+  }
+  .next-list li strong { color: var(--ink); font-weight: 600; }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 20px;
+    border-top: 3px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .city-nav {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  .city-nav a { color: var(--river); text-decoration: none; border-bottom: 1px solid var(--river); }
+  .city-nav a:hover { color: var(--dawn); border-color: var(--dawn); }
+
+  @media (max-width: 520px) {
+    .route-top { grid-template-columns: 1fr; }
+    .route-sketch { order: -1; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<div class="wrap">
+
+  <div class="masthead">
+    <p class="eyebrow">Personal sketch · London</p>
+    <h1 class="title">Robinson<br>Runs</h1>
+    <p class="thesis">Where would you actually run here — not where would you take a photo.</p>
+    <p class="lede">Second city, same test: is this route chosen for the hour and the crowd, or for what's recognizable? London's a good stress test — it has some of the most tourist-dense square footage of any city on earth, and also some of the quietest genuine running ground once you're a few streets off the obvious path.</p>
+    <p class="city-nav">Also sketched: <a href="nyc-sketch.html">← New York</a></p>
+  </div>
+
+  <div class="section-head" style="margin-top:48px;">
+    <h2>The idea, applied here</h2>
+  </div>
+  <div class="intro-block">
+    <p>Same rule as New York: <strong>distance comes first, landmarks are what you pass, not what defines the route.</strong> Most of the routes below offer more than one distance from the same start — pick the number, then see what's along the way. One of the four is deliberately the exception: a single-distance dawn run past the single most photographed bridge in England, because sometimes the honest answer to "where's the run" is a landmark, just at the right hour.</p>
+  </div>
+
+  <div class="strava-connect">
+    <div class="strava-connect-info">
+      <span class="strava-mark">Strava</span>
+      <p>Connect once, and every confirmed run pushes a pre-filled activity to your Strava — the same pattern Peloton uses for indoor rides that never touch GPS.</p>
+    </div>
+    <button class="strava-toggle" id="stravaToggle" type="button" aria-pressed="false">
+      <span class="dot"></span><span class="label">Connect Strava</span>
+    </button>
+  </div>
+
+  <div class="section-head">
+    <h2>London, four ways</h2>
+    <span class="tag">east · central · north · south east</span>
+  </div>
+
+  <div class="routes" id="routes">
+
+    <article class="route">
+      <div class="route-top">
+        <div>
+          <p class="route-area">Hackney/Bow · East London</p>
+          <h3 class="route-name">Victoria Park &amp; the Cut</h3>
+        </div>
+        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
+          <path d="M50 10 C78 10 92 26 90 44 C88 62 66 72 46 70 C22 68 8 52 12 32 C15 18 30 10 50 10 Z M90 44 C100 44 108 48 106 56 C104 62 96 60 92 56"/>
+          <circle class="dot" cx="50" cy="10" r="3.5"/>
+        </svg>
+      </div>
+      <div class="stat-strip">
+        <span class="stat"><b>Royal Gate, Grove Rd</b> <span>start</span></span>
+        <span class="stat"><b>paved path + canal towpath</b></span>
+      </div>
+      <div class="vibe-tags"><span class="vibe-tag">park</span><span class="vibe-tag">canal</span><span class="vibe-tag">local</span></div>
+
+      <div class="dist-toggle" role="tablist" aria-label="Choose a distance">
+        <button class="dist-btn is-active" type="button">5K loop</button>
+        <button class="dist-btn" type="button">10K + towpath</button>
+      </div>
+
+      <div class="dist-panel">
+        <p class="route-why">Victoria Park is East London's real green lung — locals call it "Vicky Park," and at dawn it's just dog walkers and the parkrun crowd, not a single tourist. The perimeter path is flat, wide, and closed enough off-road to actually get a rhythm going.</p>
+        <p class="route-not">Regent's Park's tourist-heavy Inner Circle, all coach parties and the zoo queue by 10am.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">the Old Palace gatehouse folly</span><span class="pass-chip">the Pavilion Café</span><span class="pass-chip">the Bow Road canal arm</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">14</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 14 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Victoria Park & the Cut, 5K"</p>
+        </div>
+      </div>
+      <div class="dist-panel" hidden>
+        <p class="route-why">Push out the Bow side onto the Hertford Union Canal towpath — locals call this stretch "the Cut" — and follow it to its junction with Regent's Canal, past moored narrowboats, before turning back through a still-quiet Broadway Market.</p>
+        <p class="route-not">Regent's Canal through Camden Lock, which is elbow-to-elbow with market shoppers by mid-morning.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Hertford Union Locks</span><span class="pass-chip">the Regent's Canal junction</span><span class="pass-chip">Broadway Market, shuttered and quiet</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">4</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 4 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">1</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Victoria Park & the Cut, 10K"</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="route">
+      <div class="route-top">
+        <div>
+          <p class="route-area">Hyde Park &amp; Kensington Gardens · Central/West</p>
+          <h3 class="route-name">Round the Serpentine</h3>
+        </div>
+        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
+          <path d="M20 40 C20 20 40 10 60 14 C82 18 92 34 84 48 C76 62 54 66 38 58 C26 52 20 48 20 40 Z"/>
+          <circle class="dot" cx="20" cy="40" r="3.5"/>
+        </svg>
+      </div>
+      <div class="stat-strip">
+        <span class="stat"><b>Lancaster Gate</b> <span>start</span></span>
+        <span class="stat"><b>gravel park paths</b></span>
+      </div>
+      <div class="vibe-tags"><span class="vibe-tag">landmark</span><span class="vibe-tag">empty at dawn</span><span class="vibe-tag">royal park</span></div>
+
+      <p class="single-dist"><b>5K</b> loop — the one distance this route offers</p>
+
+      <div class="dist-panel">
+        <p class="route-why">Hyde Park and Kensington Gardens are as touristy as London gets by midday — but at 6am the Serpentine is glass-still, Kensington Palace has no queue outside it, and Speaker's Corner is just an empty patch of grass. Proof again: not an anti-landmark rule, an anti-crowd one.</p>
+        <p class="route-not">The same loop at 2pm on a Saturday, weaving through picnic blankets, pedalo traffic, and a queue for the Diana Memorial Fountain.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Kensington Palace</span><span class="pass-chip">the Albert Memorial</span><span class="pass-chip">Speaker's Corner</span><span class="pass-chip">the Italian Gardens</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">2</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 2 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag hot" type="button">👥 too crowded now <span class="n">4</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Round the Serpentine"</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="route">
+      <div class="route-top">
+        <div>
+          <p class="route-area">Hampstead · North London</p>
+          <h3 class="route-name">Up Hampstead Heath</h3>
+        </div>
+        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
+          <path d="M14 66 C20 40 34 20 54 14 C74 8 92 18 96 36 C99 50 88 58 76 52 C66 47 64 34 52 34 C40 34 34 48 24 56 C18 61 14 64 14 66 Z"/>
+          <circle class="dot" cx="14" cy="66" r="3.5"/>
+        </svg>
+      </div>
+      <div class="stat-strip">
+        <span class="stat"><b>South End Green</b> <span>start</span></span>
+        <span class="stat"><b>grass + gravel, real hills</b></span>
+      </div>
+      <div class="vibe-tags"><span class="vibe-tag">hilly</span><span class="vibe-tag">wild</span><span class="vibe-tag">local</span></div>
+
+      <div class="dist-toggle" role="tablist" aria-label="Choose a distance">
+        <button class="dist-btn is-active" type="button">5K</button>
+        <button class="dist-btn" type="button">8K wooded</button>
+      </div>
+
+      <div class="dist-panel">
+        <p class="route-why">The Heath is the one genuinely hilly patch of London, and Parliament Hill's summit view over the skyline is a locals-only secret most visitors never learn exists. Wide grass and gravel paths, real elevation, and it's used by Hampstead residents at dawn, not tourists.</p>
+        <p class="route-not">Primrose Hill, which has a similar skyline view but a lot more people with the same idea and a coffee cart queue.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Parliament Hill summit</span><span class="pass-chip">Kenwood House grounds</span><span class="pass-chip">the Mixed Bathing Pond</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">9</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 9 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Up Hampstead Heath, 5K"</p>
+        </div>
+      </div>
+      <div class="dist-panel" hidden>
+        <p class="route-why">Push further north into the wilder, wooded half of the Heath past the ponds — a genuinely different character from the open grass of Parliament Hill, closer to real countryside than anything else inside the M25.</p>
+        <p class="route-not">A guided "Hampstead Village" walking tour, which sticks entirely to the high street and never actually enters the Heath's wild half.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Highgate Ponds</span><span class="pass-chip">the Pergola &amp; Hill Garden</span><span class="pass-chip">Kenwood's walled garden</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">3</span></button>
+            <p class="curator-note">✓ Curator-tested · confirmed by 3 runners</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Up Hampstead Heath, 8K wooded"</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="route">
+      <div class="route-top">
+        <div>
+          <p class="route-area">Bermondsey/Rotherhithe · South East</p>
+          <h3 class="route-name">Dawn on Tower Bridge</h3>
+        </div>
+        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
+          <path d="M8 58 L30 58 M30 58 C30 28 40 14 50 14 C60 14 70 28 70 58 M70 58 L92 58 M40 36 L40 58 M60 36 L60 58"/>
+          <circle class="dot" cx="8" cy="58" r="3.5"/>
+        </svg>
+      </div>
+      <div class="stat-strip">
+        <span class="stat"><b>Shad Thames</b> <span>start</span></span>
+        <span class="stat"><b>riverside path, some cobble</b></span>
+      </div>
+      <div class="vibe-tags"><span class="vibe-tag">landmark</span><span class="vibe-tag">empty at dawn</span><span class="vibe-tag">river</span></div>
+
+      <p class="single-dist"><b>5K</b> out &amp; back — the one distance this route offers</p>
+
+      <div class="dist-panel">
+        <p class="route-why">Tower Bridge at 5:45am, from the Bermondsey side, is essentially a private bridge — no queue for the glass floor, no tour groups, just the bascules and the river. The riverside path past it is real working South East London, not the South Bank's tourist strip.</p>
+        <p class="route-not">The South Bank promenade opposite, already backed up with camera-phone tourists by 8am.</p>
+        <p class="passes-label">Passes</p>
+        <div class="passes-list"><span class="pass-chip">Tower Bridge, empty</span><span class="pass-chip">City Hall</span><span class="pass-chip">the Mayflower, one of the Thames's oldest pubs</span><span class="pass-chip">St Saviour's Dock</span></div>
+        <div class="confirm-block">
+          <div class="confirm-row">
+            <button class="confirm-btn" type="button"><span>🏃</span><span class="label">I ran this</span><span class="n">1</span></button>
+            <p class="curator-note solo">✓ Curator-tested only — you'd be the first runner to confirm this one</p>
+          </div>
+          <div class="flag-tags">
+            <button class="flag-tag" type="button">🚧 surface changed <span class="n">0</span></button>
+            <button class="flag-tag" type="button">🌙 felt unsafe after dark <span class="n">0</span></button>
+            <button class="flag-tag" type="button">👥 too crowded now <span class="n">0</span></button>
+          </div>
+          <p class="strava-log-line" hidden>🟠 Logged to Strava — "Robinson Runs: Dawn on Tower Bridge"</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="section-head">
+    <h2>If this goes further</h2>
+  </div>
+  <ul class="next-list">
+    <li><span><strong>Two cities in, the schema held.</strong> No changes needed to the distance-first model from the NYC sketch — area, start, then a list of distance options each with their own why/passes/confirm record.</span></li>
+    <li><span><strong>London-specific gap: canal etiquette.</strong> Towpaths have their own unwritten rules (bell vs. no bell, which side to pass) that don't exist on NYC's greenways — worth a route-level note type that's specific to a city's infrastructure, not universal.</span></li>
+    <li><span><strong>Time zones + "best time" get more useful with more cities.</strong> "Before 8am" means something different in June vs. December at this latitude — worth capturing sunrise-relative rather than clock-relative eventually.</span></li>
+  </ul>
+
+  <footer>
+    <span>Robinson Runs — concept sketch</span>
+    <span>four route families · one city · distance first</span>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.route');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in-view'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Distance toggle — switch which panel is visible within a route card.
+  (function () {
+    document.querySelectorAll('.dist-toggle').forEach(function (toggle) {
+      var article = toggle.closest('.route');
+      var panels = article.querySelectorAll('.dist-panel');
+      var btns = toggle.querySelectorAll('.dist-btn');
+      btns.forEach(function (btn, i) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          panels.forEach(function (p, j) { p.hidden = (j !== i); });
+        });
+      });
+    });
+  })();
+
+  // Mockup only — nothing here is saved or shared. Tapping just previews
+  // what the interaction would feel like for a single visitor.
+  (function () {
+    var stravaConnected = false;
+
+    var stravaBtn = document.getElementById('stravaToggle');
+    if (stravaBtn) {
+      stravaBtn.addEventListener('click', function () {
+        if (stravaConnected || stravaBtn.classList.contains('connecting')) return;
+        stravaBtn.classList.add('connecting');
+        stravaBtn.querySelector('.label').textContent = 'Connecting…';
+        setTimeout(function () {
+          stravaConnected = true;
+          stravaBtn.classList.remove('connecting');
+          stravaBtn.setAttribute('aria-pressed', 'true');
+          stravaBtn.querySelector('.label').textContent = 'Connected';
+        }, 650);
+      });
+    }
+
+    document.querySelectorAll('.confirm-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.classList.contains('confirmed')) return;
+        var n = btn.querySelector('.n');
+        n.textContent = String(parseInt(n.textContent, 10) + 1);
+        btn.classList.add('confirmed');
+        btn.querySelector('.label').textContent = 'You confirmed this';
+        var block = btn.closest('.confirm-block');
+        var note = block.querySelector('.curator-note');
+        if (note && note.classList.contains('solo')) {
+          note.textContent = '✓ Curator-tested · confirmed by 1 runner (you)';
+        } else if (note) {
+          note.textContent = note.textContent.replace(/\d+/, n.textContent);
+        }
+        if (stravaConnected) {
+          var log = block.querySelector('.strava-log-line');
+          if (log) log.hidden = false;
+        }
+      });
+    });
+    document.querySelectorAll('.flag-tag').forEach(function (tag) {
+      tag.addEventListener('click', function () {
+        if (tag.classList.contains('active')) return;
+        var n = tag.querySelector('.n');
+        n.textContent = String(parseInt(n.textContent, 10) + 1);
+        tag.classList.add('active', 'hot');
+      });
+    });
+  })();
+</script>
