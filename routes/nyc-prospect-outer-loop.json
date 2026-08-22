@@ -1,0 +1,17 @@
+{
+  "city": "New York City",
+  "area": "Prospect Park, Brooklyn",
+  "name": "The Outer Loop",
+  "distance_km": 5.4,
+  "shape": "loop",
+  "surface": "paved, car-free",
+  "elevation": "rolling",
+  "start": { "name": "Grand Army Plaza gate", "lat": 40.6602, "lng": -73.9700 },
+  "vibe": ["park", "canopy", "wide meadow"],
+  "why": "Brooklyn's version of the Central Park loop, without the tourists — the interior road is closed to cars and it's almost entirely locals doing laps before work. Long Meadow side opens up into real sky; the Nethermead side is all trees and the park's only climb.",
+  "not": "Central Park's tourist-dense southern loop, where you're dodging pedicabs before 9am.",
+  "best_time": "before 8am — fills up with locals fast after",
+  "curator_tested": true,
+  "confirmed_by": 212,
+  "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 1 }
+}

@@ -1,0 +1,17 @@
+{
+  "city": "New York City",
+  "area": "Red Hook, Brooklyn",
+  "name": "The Pier Road",
+  "distance_km": 5.5,
+  "shape": "out_and_back",
+  "surface": "cobblestone + waterfront",
+  "elevation": "flat",
+  "start": { "name": "Van Brunt St & Van Dyke St", "lat": 40.6746, "lng": -74.0113 },
+  "vibe": ["industrial-chic", "waterfront", "low-traffic"],
+  "why": "Van Brunt Street down to the piers, past warehouses turned into coffee roasters, ending at a totally unglamorous view of the Statue of Liberty from the container port side — nobody's boat tour comes here. Cobblestones for a stretch, so watch your footing.",
+  "not": "The Staten Island Ferry crowd, all photographing the same statue from the 'official' angle.",
+  "best_time": "daylight recommended — isolated after dark, see flags",
+  "curator_tested": true,
+  "confirmed_by": 9,
+  "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 3, "too_crowded_now": 0 }
+}

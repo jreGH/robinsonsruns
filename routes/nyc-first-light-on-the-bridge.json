@@ -1,0 +1,17 @@
+{
+  "city": "New York City",
+  "area": "DUMBO to City Hall, Brooklyn/Manhattan",
+  "name": "First Light on the Bridge",
+  "distance_km": 5.8,
+  "shape": "out_and_back",
+  "surface": "wood-plank promenade",
+  "elevation": "flat, gentle rise at the towers",
+  "start": { "name": "DUMBO, Brooklyn Bridge pedestrian entrance", "lat": 40.7028, "lng": -73.9903 },
+  "vibe": ["landmark", "empty at dawn", "skyline"],
+  "why": "The one famous landmark on this list, and it belongs here — the Brooklyn Bridge at 5:45am is a different building than the Brooklyn Bridge at noon. Empty promenade, the cables throwing shadows, the skyline still waking up. Proof the goal was never 'no landmarks.' It's 'no crowd.'",
+  "not": "The same bridge at noon, reduced to walking pace behind a tour group and forty phones.",
+  "best_time": "5:30–6:30am — the promenade fills in fast after sunrise",
+  "curator_tested": true,
+  "confirmed_by": 1,
+  "flags": { "surface_changed": 0, "felt_unsafe_after_dark": 0, "too_crowded_now": 0 }
+}
