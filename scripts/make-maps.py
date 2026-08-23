@@ -22,7 +22,7 @@ import os
 import subprocess
 import time
 
-USER_AGENT = "RobinsonRuns-ConceptSketch/1.0 (personal project, low volume, contact via github.com/jreGH)"
+USER_AGENT = "RobinsonsRuns-ConceptSketch/1.0 (personal project, low volume, contact via github.com/jreGH)"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(SCRIPT_DIR, "..", "design", "maps")
 ZOOM = 15
