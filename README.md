@@ -16,6 +16,13 @@ families). No app built yet, no backend, nothing wired up. `routes/*.json`
 holds the same ten route families as structured data, matching the schema
 below, as a starting point for whatever gets built next.
 
+Each route card shows a real map — actual OpenStreetMap tiles centered on
+the start point, not the abstract line-art the first draft used. There's no
+drawn path on them: we don't have verified GPS polylines for these routes,
+so the map orients ("this is the neighborhood") rather than claiming to
+trace the exact route. See [`scripts/make-maps.py`](scripts/make-maps.py)
+to regenerate them after adding or moving a start point.
+
 ## The idea
 
 A route isn't ranked by how recognizable it is — it's chosen for whether you
@@ -48,8 +55,10 @@ in project history if this gets revisited.
 ## Repo layout
 
 ```
-design/     — visual concept mockups (static HTML, no build step)
-routes/     — sample route data as JSON, matching the schema below
+design/         — visual concept mockups (static HTML, no build step)
+design/maps/    — generated start-point map thumbnails (OpenStreetMap data)
+routes/         — sample route data as JSON, matching the schema below
+scripts/        — make-maps.py regenerates design/maps/ from routes' start points
 ```
 
 ## Route schema
@@ -62,7 +71,7 @@ under it:
   "city": "New York City",
   "area": "Prospect Park, Brooklyn",
   "name": "The Outer Loop",
-  "start": { "name": "Grand Army Plaza gate", "lat": 40.6602, "lng": -73.9700 },
+  "start": { "name": "Grand Army Plaza gate", "lat": 40.6728, "lng": -73.9702 },
   "surface": "paved, car-free",
   "vibe": ["park", "canopy", "wide meadow"],
   "distances": [
@@ -106,3 +115,8 @@ under it:
   canal towpath etiquette (bell vs. no bell, which side to pass) isn't
   universal the way "surface changed" is — worth a route-level field for
   infrastructure quirks specific to one city.
+- **Real drawn paths, not just a start pin.** The current maps orient you to
+  the neighborhood; they don't trace the actual route. That needs real GPS
+  data — either someone running the route with tracking on, or hand-plotting
+  waypoints against the base map — before a polyline overlay would be honest
+  rather than decorative.

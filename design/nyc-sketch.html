@@ -209,19 +209,15 @@
     text-wrap: balance;
   }
 
-  .route-sketch { flex-shrink: 0; }
-  .route-sketch path {
-    fill: none;
-    stroke: var(--dawn);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 300;
-    stroke-dashoffset: 300;
+  .route-map {
+    flex-shrink: 0;
+    width: 150px;
+    height: 112px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--card-line);
+    filter: saturate(0.85);
   }
-  .route.in-view .route-sketch path { animation: draw 1.1s 0.25s ease forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .route-sketch .dot { fill: var(--dawn); stroke: none; }
 
   .stat-strip {
     display: flex;
@@ -547,7 +543,7 @@
 
   @media (max-width: 520px) {
     .route-top { grid-template-columns: 1fr; }
-    .route-sketch { order: -1; }
+    .route-map { order: -1; width: 100%; height: 140px; }
   }
 </style>
 
@@ -596,10 +592,7 @@
           <p class="route-area">Prospect Park · Brooklyn</p>
           <h3 class="route-name">The Outer Loop</h3>
         </div>
-        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
-          <path d="M55 8 C90 8 102 30 95 48 C88 66 60 74 40 70 C14 65 6 44 15 28 C24 12 40 8 55 8 Z"/>
-          <circle class="dot" cx="55" cy="8" r="3.5"/>
-        </svg>
+        <img class="route-map" src="maps/nyc-prospect-outer-loop.png" alt="Map centered on Grand Army Plaza gate, Prospect Park, Brooklyn" loading="lazy">
       </div>
       <div class="stat-strip">
         <span class="stat"><b>Grand Army Plaza gate</b> <span>start</span></span>
@@ -656,10 +649,7 @@
           <p class="route-area">DUMBO → City Hall · Brooklyn/Manhattan</p>
           <h3 class="route-name">First Light on the Bridge</h3>
         </div>
-        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
-          <path d="M8 62 L34 62 M34 62 C34 30 44 16 54 16 C64 16 74 30 74 62 M74 62 L102 62 M44 40 L44 62 M64 40 L64 62"/>
-          <circle class="dot" cx="8" cy="62" r="3.5"/>
-        </svg>
+        <img class="route-map" src="maps/nyc-first-light-on-the-bridge.png" alt="Map centered on the DUMBO Brooklyn Bridge entrance" loading="lazy">
       </div>
       <div class="stat-strip">
         <span class="stat"><b>DUMBO, Brooklyn Bridge entrance</b> <span>start</span></span>
@@ -695,10 +685,7 @@
           <p class="route-area">Astoria · Queens</p>
           <h3 class="route-name">Under the Bridges</h3>
         </div>
-        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
-          <path d="M8 60 C24 55 30 40 22 26 C16 15 24 6 40 10 C60 15 62 34 78 30 C92 27 100 40 98 55 C96 68 78 72 60 66 C40 60 22 66 8 60 Z"/>
-          <circle class="dot" cx="8" cy="60" r="3.5"/>
-        </svg>
+        <img class="route-map" src="maps/nyc-under-the-bridges.png" alt="Map centered on Astoria Park, Shore Blvd entrance" loading="lazy">
       </div>
       <div class="stat-strip">
         <span class="stat"><b>Astoria Park, Shore Blvd</b> <span>start</span></span>
@@ -755,10 +742,7 @@
           <p class="route-area">Red Hook · Brooklyn</p>
           <h3 class="route-name">The Pier Road</h3>
         </div>
-        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
-          <path d="M10 14 C28 12 34 24 30 36 C25 50 42 52 55 46 C70 39 80 50 76 62 C72 72 55 74 42 68"/>
-          <circle class="dot" cx="10" cy="14" r="3.5"/>
-        </svg>
+        <img class="route-map" src="maps/nyc-the-pier-road.png" alt="Map centered on Van Brunt St and Van Dyke St, Red Hook" loading="lazy">
       </div>
       <div class="stat-strip">
         <span class="stat"><b>Van Brunt &amp; Van Dyke St</b> <span>start</span></span>
@@ -815,10 +799,7 @@
           <p class="route-area">Upper West Side → Harlem · Manhattan</p>
           <h3 class="route-name">Riverside North</h3>
         </div>
-        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
-          <path d="M55 6 C50 24 60 38 54 56 C50 68 58 76 55 78 M55 6 C60 24 50 38 56 56 C60 68 52 76 55 78" />
-          <circle class="dot" cx="55" cy="6" r="3.5"/>
-        </svg>
+        <img class="route-map" src="maps/nyc-riverside-north.png" alt="Map centered on Riverside Park at 96th St" loading="lazy">
       </div>
       <div class="stat-strip">
         <span class="stat"><b>Riverside Park at 96th St</b> <span>start</span></span>
@@ -875,10 +856,7 @@
           <p class="route-area">Fort Greene / Clinton Hill · Brooklyn</p>
           <h3 class="route-name">Brownstone Miles</h3>
         </div>
-        <svg class="route-sketch" width="110" height="80" viewBox="0 0 110 80" aria-hidden="true">
-          <path d="M10 66 L34 66 L34 42 L58 42 L58 66 L82 66 L82 18 L58 18 L58 42 M34 42 L34 18 L10 18 L10 42"/>
-          <circle class="dot" cx="10" cy="66" r="3.5"/>
-        </svg>
+        <img class="route-map" src="maps/nyc-brownstone-miles.png" alt="Map centered on Fort Greene Park, DeKalb Ave entrance" loading="lazy">
       </div>
       <div class="stat-strip">
         <span class="stat"><b>Fort Greene Park, DeKalb Ave</b> <span>start</span></span>
@@ -986,6 +964,7 @@
   <footer>
     <span>Robinson Runs — concept sketch</span>
     <span>six route families · one city · distance first</span>
+    <span>Map data © <a href="https://www.openstreetmap.org/copyright" style="color:inherit;">OpenStreetMap</a> contributors</span>
   </footer>
 
 </div>

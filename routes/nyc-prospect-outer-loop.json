@@ -2,7 +2,7 @@
   "city": "New York City",
   "area": "Prospect Park, Brooklyn",
   "name": "The Outer Loop",
-  "start": { "name": "Grand Army Plaza gate", "lat": 40.6602, "lng": -73.9700 },
+  "start": { "name": "Grand Army Plaza gate", "lat": 40.6728, "lng": -73.9702 },
   "surface": "paved, car-free",
   "vibe": ["park", "canopy", "wide meadow"],
   "distances": [
